@@ -35,18 +35,22 @@ resource "aws_instance" "terraform_demo" {
     }
 
 
-     provisioner "remote-exec" {
-      inline = [
-        "sudo dnf install nginx -y",
-        "sudo systemctl start nginx"
-      ]
-    }
+    #  provisioner "remote-exec" {
+    #   inline = [
+    #     "sudo dnf install nginx -y",
+    #     "sudo systemctl start nginx"
+    #   ]
+    # }
 
-    provisioner "remote-exec" {
-      when = destroy
-      inline = [
-        "sudo systemctl stop nginx"
-      ]
+    # provisioner "remote-exec" {
+    #   when = destroy
+    #   inline = [
+    #     "sudo systemctl stop nginx"
+    #   ]
+    # }
+    provisioner "file" {
+      source      = "script.sh"
+      destination = "/tmp/script.sh"
     }
 }
 
@@ -83,10 +87,4 @@ resource "aws_security_group" "allow_terraform" {
         "sudo systemctl stop nginx"
       ]
     } */
-
-
-  provisioner "file" {
-      source      = "script.sh"
-      destination = "/tmp/script.sh"
-  }
 }
